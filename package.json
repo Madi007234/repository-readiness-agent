@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "What would a fresh clone tell a reviewer?",
+  "description": "Check what a new contributor needs to set up and test a repository.",
   "engines": {
     "node": ">=22"
   },

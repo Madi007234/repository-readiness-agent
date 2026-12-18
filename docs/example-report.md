@@ -21,9 +21,9 @@
 | Setup instructions | `present` | Explain how to run the project from a clean checkout. |
 | License | `missing` | Choose a license before inviting others to reuse code. |
 
-## What to do first
+## What I would fix first
 
-**P1 · distribution:** Choose a license before inviting others to reuse the sample project.
+**P1 · distribution:** There is no license file in the sample. Choose a license before you ask others to reuse the project.
 
 ### README quality
 
