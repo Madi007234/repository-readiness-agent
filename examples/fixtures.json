@@ -7,6 +7,6 @@
       "tests/agents.test.js",
       ".github/workflows/ci.yml"
     ],
-    "readme": "Quick start: run npm test with Node.js."
+    "readme": "# Example project\n\n## Quick start\n\n~~~sh\nnpm test\n~~~\n\n## Usage example\n\nThe tests verify the JSON report."
   }
 }

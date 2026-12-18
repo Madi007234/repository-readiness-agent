@@ -2,39 +2,75 @@
   "headline": "Repository readiness",
   "metrics": {
     "Passed": 5,
-    "Checks": 6
+    "Checks": 6,
+    "Open actions": 1
   },
   "findings": [
     {
       "title": "README",
       "detail": "Document purpose, installation and one reproducible example.",
-      "status": "present"
+      "status": "present",
+      "priority": "P1 · onboarding"
     },
     {
       "title": "Dependency manifest",
       "detail": "Record how dependencies are installed.",
-      "status": "present"
+      "status": "present",
+      "priority": "P1 · onboarding"
     },
     {
       "title": "Test suite",
       "detail": "Add tests for happy paths and failure cases.",
-      "status": "present"
+      "status": "present",
+      "priority": "P2 · verification"
     },
     {
       "title": "CI workflow",
       "detail": "Run tests automatically on changes.",
-      "status": "present"
+      "status": "present",
+      "priority": "P2 · verification"
     },
     {
       "title": "Setup instructions",
       "detail": "Explain how to run the project from a clean checkout.",
-      "status": "present"
+      "status": "present",
+      "priority": "P1 · onboarding"
     },
     {
       "title": "License",
       "detail": "Choose a license before inviting others to reuse code.",
-      "status": "missing"
+      "status": "missing",
+      "priority": "P1 · distribution"
     }
   ],
-  "note": "Static inventory only. No commands from the repository were run. Confirm clean-environment behavior in CI."
+  "note": "Static inventory only. No commands from the repository were run. README signals are hints, not proof that commands are correct. Confirm clean-environment behavior in CI.",
+  "nextSteps": [
+    {
+      "title": "License",
+      "detail": "Choose a license before inviting others to reuse code.",
+      "priority": "P1 · distribution"
+    }
+  ],
+  "readmeSignals": [
+    {
+      "title": "Quick start heading",
+      "status": "present",
+      "detail": "Give a fresh user an obvious starting section."
+    },
+    {
+      "title": "Usage example heading",
+      "status": "present",
+      "detail": "Show one complete input and expected result."
+    },
+    {
+      "title": "Testing heading",
+      "status": "review",
+      "detail": "Explain how to run the checks."
+    },
+    {
+      "title": "Command block",
+      "status": "present",
+      "detail": "Show actual shell commands in a fenced block."
+    }
+  ]
 }

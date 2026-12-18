@@ -31,6 +31,16 @@ function resultCard(report){
   const row=elem('div',undefined,'row');row.append(elem('strong',f.title),elem('small',f.status))
   const n=elem('div',undefined,'finding');n.append(row,elem('p',f.detail));output.append(n)
  }
+ if(report.nextSteps?.length){
+  const list=elem('ol')
+  for(const step of report.nextSteps)list.append(elem('li',step.priority+' · '+step.title+': '+step.detail))
+  output.append(elem('h3','Prioritized next steps'),list)
+ }
+ if(report.readmeSignals?.length){
+  const list=elem('ul')
+  for(const signal of report.readmeSignals)list.append(elem('li',signal.title+' · '+signal.status+': '+signal.detail))
+  output.append(elem('h3','README quality signals'),list)
+ }
  if(report.revision!==undefined)output.append(elem('h3','Suggested revision'),elem('p',report.revision,'explanation'))
  if(report.related?.length)output.append(elem('h3','Related supplied sources'),elem('p',report.related.map(x=>x.title+' ('+x.hits+' terms)').join(' · ')))
  output.append(elem('p',report.note,'note'))

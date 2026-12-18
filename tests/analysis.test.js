@@ -19,3 +19,21 @@ test('inventory skips repository metadata, dependencies, environment files and s
   const r=await inventory(root);assert.deepEqual(r.files.sort(),['README.md','tests/a.js']);assert.equal(r.readme,'Install with Node.')
  }finally{await rm(root,{recursive:true,force:true})}
 })
+test('missing inventory checks are prioritized and do not double-count README advice',()=>{
+ const r=run('readiness',{files:['README.md'],readme:'Title'})
+ assert.equal(r.metrics.Passed,1)
+ assert.equal(r.metrics['Open actions'],5)
+ assert.deepEqual(r.nextSteps.map(x=>x.title),['License','Dependency manifest','Setup instructions','Test suite','CI workflow'])
+ assert.equal(r.readmeSignals.length,4)
+ assert.ok(r.readmeSignals.every(x=>x.status==='review'))
+})
+test('README headings and command blocks are independent quality hints',()=>{
+ const readme=['# Быстрый запуск','## Usage example','~~~sh','npm start','# Testing inside example','~~~'].join('\n')
+ const r=run('readiness',{files:['README.md','package.json'],readme})
+ assert.deepEqual(r.readmeSignals.map(s=>s.status),['present','present','review','present'])
+})
+test('unavailable README does not produce false quality findings',()=>{
+ const r=run('readiness',{files:['package.json']})
+ assert.deepEqual(r.readmeSignals,[])
+ assert.ok(r.nextSteps.some(x=>x.title==='README'))
+})
