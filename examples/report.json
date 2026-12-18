@@ -1,0 +1,40 @@
+{
+  "headline": "Repository readiness",
+  "metrics": {
+    "Passed": 5,
+    "Checks": 6
+  },
+  "findings": [
+    {
+      "title": "README",
+      "detail": "Document purpose, installation and one reproducible example.",
+      "status": "present"
+    },
+    {
+      "title": "Dependency manifest",
+      "detail": "Record how dependencies are installed.",
+      "status": "present"
+    },
+    {
+      "title": "Test suite",
+      "detail": "Add tests for happy paths and failure cases.",
+      "status": "present"
+    },
+    {
+      "title": "CI workflow",
+      "detail": "Run tests automatically on changes.",
+      "status": "present"
+    },
+    {
+      "title": "Setup instructions",
+      "detail": "Explain how to run the project from a clean checkout.",
+      "status": "present"
+    },
+    {
+      "title": "License",
+      "detail": "Choose a license before inviting others to reuse code.",
+      "status": "missing"
+    }
+  ],
+  "note": "Static inventory only. No commands from the repository were run. Confirm clean-environment behavior in CI."
+}

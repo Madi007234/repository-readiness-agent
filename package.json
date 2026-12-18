@@ -1,0 +1,16 @@
+{
+  "name": "repository-readiness-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "What would a fresh clone tell a reviewer?",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "test:coverage": "node --experimental-test-coverage --test",
+    "cli": "node src/cli.js"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "files": [
+    "README.md",
+    "package.json",
+    "src/server.js",
+    "tests/agents.test.js",
+    ".github/workflows/ci.yml"
+  ],
+  "readme": "Quick start: run npm test with Node.js."
+}
